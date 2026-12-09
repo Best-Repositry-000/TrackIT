@@ -19,12 +19,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'your_username',
-      password: 'your_password',
-      database: 'your_database',
+      host: process.env.DB_HOST,
+      port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 5432,
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_DATABASE ?? 'postgres',
+      ssl: { rejectUnauthorized: false },
+      autoLoadEntities: true,
     }),
   ],
 })
-export class AppModule {}
+export class AppModule { }
